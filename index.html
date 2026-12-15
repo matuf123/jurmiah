@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kitab Al-Ajurrumiyyah Digital — Matan &amp; Terjemah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Scheherazade+New:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Overlay Sidebar Mobile -->
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar(false)"></div>
+
+    <!-- Sidebar Daftar Bab -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-badge">مَتْنُ الآجُرُّومِيَّة</div>
+        <h1 class="brand-title">Kitab Al-Ajurrumiyyah</h1>
+        <p class="brand-subtitle">Imam Abu Abdillah Muhammad bin Muhammad bin Dawud Ash-Shinhaji</p>
+
+        <!-- Progress Khatam -->
+        <div class="progress-box">
+          <div class="progress-meta">
+            <span>Progres Baca</span>
+            <span id="progressText">0 / 24 Bab</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressBar" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Pencarian & Filter -->
+        <div class="search-wrap">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Cari bab atau istilah nahwu..."
+            autocomplete="off"
+          />
+          <button id="clearSearchBtn" class="clear-search" title="Hapus pencarian" hidden>&times;</button>
+        </div>
+
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all">Semua (24)</button>
+          <button class="filter-tab" data-filter="bookmark">Favorit (<span id="bookmarkCount">0</span>)</button>
+          <button class="filter-tab" data-filter="done">Selesai (<span id="doneCount">0</span>)</button>
+        </div>
+      </div>
+
+      <nav id="chapterList" class="chapter-list" aria-label="Daftar Bab Kitab"></nav>
+    </aside>
+
+    <!-- Konten Utama -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" onclick="toggleSidebar(true)" aria-label="Buka Daftar Bab">
+            ☰ Daftar Bab
+          </button>
+          <span id="chapterCounter" class="chapter-pill">Bab 1 dari 24</span>
+        </div>
+
+        <div class="topbar-controls">
+          <!-- Mode Hafalan -->
+          <button id="memorizeBtn" class="control-btn" title="Sembunyikan terjemahan &amp; catatan untuk uji hafalan">
+            👁️ Mode Hafalan: <strong id="memorizeState">OFF</strong>
+          </button>
+
+          <!-- Pilihan Khat Arab -->
+          <select id="fontSelect" class="control-select" aria-label="Pilih Font Arab">
+            <option value="Amiri">Khat Amiri</option>
+            <option value="Scheherazade New">Khat Scheherazade</option>
+          </select>
+
+          <!-- Ukuran Font Arab -->
+          <div class="font-size-group" role="group" aria-label="Ukuran Font Arab">
+            <button id="fontDecreaseBtn" class="size-btn" title="Perkecil font Arab">ع−</button>
+            <span id="fontSizeLabel" class="size-label">30px</span>
+            <button id="fontIncreaseBtn" class="size-btn" title="Perbesar font Arab">ع+</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Area Bacaan -->
+      <article class="reader-container">
+        <div class="chapter-hero">
+          <div class="hero-top">
+            <div>
+              <div id="chapterArabicTitle" class="hero-arabic-title" dir="rtl" lang="ar"></div>
+              <h2 id="chapterTitle" class="hero-latin-title"></h2>
+            </div>
+            <div class="hero-actions">
+              <button id="bookmarkBtn" class="action-btn" title="Tandai Bab Favorit">☆ Favorit</button>
+              <button id="completeBtn" class="action-btn" title="Tandai Selesai Dibaca">✓ Tandai Selesai</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daftar Bait / Paragraf Matan -->
+        <div id="sectionsContainer" class="sections-list"></div>
+
+        <!-- Navigasi Sebelumnya / Selanjutnya -->
+        <footer class="chapter-nav-footer">
+          <button id="prevChapterBtn" class="nav-btn">
+            <span>← Bab Sebelumnya</span>
+            <strong id="prevChapterName">-</strong>
+          </button>
+          <button id="nextChapterBtn" class="nav-btn next">
+            <span>Bab Berikutnya →</span>
+            <strong id="nextChapterName">-</strong>
+          </button>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
